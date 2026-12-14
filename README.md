@@ -23,6 +23,7 @@
 - [ارزیابی نهایی پوشش قراردادها و نقشه راه PHP/Rust — v3.4](docs/roadmap/final-contract-coverage-and-php-rust-implementation-roadmap-v3.4.md)
 - [خط مبنای اولیه پیاده‌سازی API فعلی — v3.5](docs/analysis/current-api-implementation-baseline-v3.5.md)
 - [ماتریس موجودی عملیات API و تطبیق اولیه با هسته هدف — v3.6](docs/analysis/api-endpoint-inventory-and-core-mapping-v3.6.md)
+- [ممیزی احراز هویت و نشست‌های API فعلی — v3.7](docs/analysis/current-api-identity-and-session-audit-v3.7.md)
 
 ## اصول نگهداری
 
