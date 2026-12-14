@@ -320,3 +320,36 @@ php artisan contract-fixtures:prepare --confirm-test-environment
 ### وضعیت
 
 این گام فقط طراحی و ثبت مستندات است. Validator، فایل overlay، Fixture Builder و cleanup دیتابیس هنوز پیاده‌سازی نشده‌اند. هیچ تستی اجرا نشده و هیچ DB mutation انجام نشده است.
+
+
+## 19. پیاده‌سازی اولیه Fixture Validator در Laravel
+
+در 2026-12-14 یک Validator مستقل از دیتابیس در شاخه کاری زیر اضافه شد:
+
+`asgarimehdi/h-dashboard:work/contract-fixture-validator`
+
+فایل‌ها:
+- `app/Support/ContractFixtures/FixtureValidator.php`
+- `tests/Unit/ContractFixtureValidatorTest.php`
+
+### رفتار پیاده‌سازی‌شده
+
+- اعتبارسنجی فیلدهای اصلی Fixture و ساختار collectionها.
+- کنترل شکل و یکتایی Aliasها در هر collection.
+- کنترل referenceهای Account، Unit، Membership، Role و سایر بخش‌های دارای ارجاع.
+- کنترل نوع فیلدها، وضعیت Account، booleanهای Unit/Membership و نسخه Record.
+- کنترل حداکثر یک Membership اصلی و یکتایی زوج Account/Unit.
+- کنترل وجود parent و چرخه در سلسله‌مراتب Unit.
+- کنترل ISO-8601 و ترتیب `valid_from` و `valid_until`.
+- کنترل ساختار scope و stateهای انتقال Workflow.
+- جداسازی `errors` از `unsupported`؛ از جمله disabled account، validity عضویت، Grant دامنه‌ای، Delegation، Record و Workflow که نگاشت تأییدشده در برش فعلی ندارند.
+- خروجی ساختاریافته شامل `valid`, `errors[]` و `unsupported[]` با مسیر دقیق هر مورد.
+
+### محدودیت‌ها
+
+- Validator هنوز به فرمان Artisan متصل نشده و Fixture از مسیر واقعی فایل خوانده نمی‌شود؛ API فعلی آن آرایه PHP می‌پذیرد.
+- فایل overlay مخصوص Person و lookupهای Laravel هنوز ساخته نشده است.
+- capability profile برای انتخاب اینکه unsupportedها در یک اجرای خاص مانع شوند هنوز پیاده‌سازی نشده است.
+- هیچ اتصال یا mutation دیتابیس انجام نمی‌شود.
+- تست‌های Unit نوشته شده‌اند اما در این محیط اجرا نشده‌اند؛ بنابراین صحت Runtime هنوز تأیید نشده است.
+- این پیاده‌سازی یک برش اولیه است و پیش از اتصال به Builder باید با Fixture کامل مشترک و edge caseهای آن تکمیل شود.
