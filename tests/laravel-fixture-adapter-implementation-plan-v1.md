@@ -227,3 +227,44 @@ php artisan contract-fixtures:prepare --confirm-test-environment
 تست‌های Feature برای تأیید صریح، APP_ENV نامعتبر، driver غیر PostgreSQL، نام دیتابیس خارج allowlist و عدم فراخوانی عملیات DB اضافه شده‌اند. این تست‌ها نوشته شده‌اند اما هنوز اجرا نشده‌اند؛ بنابراین صحت Runtime و نتیجه تست‌ها تأییدشده محسوب نمی‌شود.
 
 تغییرات در branch مستقل ثبت شده‌اند؛ Pull Request ساخته نشده است. برای اجرای واقعی تست‌ها ابتدا باید محیط توسعه و دیتابیس اختصاصی آزمون در دسترس باشد و سپس خروجی واقعی ثبت شود.
+
+
+## 16. Run Registry و Alias Registry
+
+در 2026-12-14 پایه محلی مدیریت اجرای Fixture در شاخه کاری Laravel اضافه شد:
+
+شاخه: `asgarimehdi/h-dashboard:work/contract-fixture-run-registry`
+
+فایل‌ها:
+- `app/Support/ContractFixtures/RunRegistry.php`
+- `app/Support/ContractFixtures/AliasRegistry.php`
+- `tests/Unit/ContractFixtureRunRegistryTest.php`
+
+### Run Registry
+
+- برای هر اجرا شناسه تصادفی ۱۲۸ بیتی hex تولید می‌کند.
+- برای هر Run پوشه مستقل و Manifest JSON ایجاد می‌کند.
+- پوشه Run با مجوز محدود و فایل Manifest با مجوز `0600` ساخته می‌شود.
+- نوشتن Manifest با فایل موقت و rename اتمیک انجام می‌شود؛ تغییرات هم‌زمان با lock فایل سریال می‌شوند.
+- فقط شناسه دقیق منابعی که سازنده صریحاً گزارش کرده در `resources` ثبت می‌شود؛ registry هیچ query کشف منابع یا حذف عمومی انجام نمی‌دهد.
+- شناسه Run قبل از استفاده با الگوی ثابت اعتبارسنجی می‌شود تا ورودی مسیرپیمایی پذیرفته نشود.
+- وضعیت‌های پایه: `preparing`، `prepared`، `cleaning`، `cleanup_failed` و `cleaned`.
+- ثبت resource و alias فقط در وضعیت `preparing` مجاز است؛ پس از آماده‌شدن Run، Manifest از نظر منابع و aliasها immutable می‌شود.
+
+### Alias Registry
+
+- Aliasها در Manifest همان Run نگهداری می‌شوند و بین Runها قابل مشاهده نیستند.
+- Alias باید به resourceای با همان type و ID در همان Manifest اشاره کند.
+- Alias تکراری، target خارج از Run و resolve با type ناسازگار رد می‌شود.
+- ID منابع در Manifest به شکل رشته ذخیره می‌شود تا تفاوت integer/string باعث تغییر معنای alias نشود.
+
+### مرزهای فعلی
+
+- این اجزا هنوز به فرمان Artisan متصل نشده‌اند.
+- هنوز هیچ مدل دامنه یا دیتابیسی برای ساخت Resource فراخوانی نمی‌شود.
+- عملیات واقعی cleanup وجود ندارد؛ وضعیت‌های lifecycle فقط قرارداد داخلی ثبت‌شده‌اند.
+- مسیر ذخیره‌سازی در زمان اتصال به فرمان باید به‌صورت صریح زیر `storage/framework/testing/contract-runs` تنظیم شود و در محیط غیر testing در دسترس نباشد.
+- تست‌های Unit نوشته شده‌اند اما اجرا نشده‌اند؛ بنابراین صحت Runtime، مجوزهای فایل در سیستم‌عامل هدف و رفتار هم‌زمانی هنوز اثبات نشده‌اند.
+- این مرحله هیچ اتصال یا mutation دیتابیس انجام نداده است.
+
+**معیار گام بعد:** اتصال امن Run Registry به فرمان prepare در حالت صرفاً local/filesystem، ثبت وضعیت Run و سپس طراحی rollback/cleanup مبتنی بر فهرست IDهای manifest؛ تا پیش از تکمیل mapping و ownership، حذف رکوردهای DB اضافه نشود.
