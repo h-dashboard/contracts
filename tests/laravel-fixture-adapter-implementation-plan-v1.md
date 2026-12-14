@@ -395,3 +395,13 @@ php artisan contract-fixtures:prepare --confirm-test-environment
 - Overlay و Validator هنوز هیچ رکوردی ایجاد نمی‌کنند.
 - Builder و cleanup دیتابیس هنوز پیاده‌سازی نشده‌اند.
 - تست‌های Unit و Feature نوشته شده‌اند اما اجرا نشده‌اند.
+
+
+### اصلاح Fixture مرجع
+
+در جریان افزودن کنترل مالکیت Membership، ناسازگاری سه Account در Fixture مرجع شناسایی و اصلاح شد:
+- `U_MULTI` اکنون به `M_MULTI_A` و `M_MULTI_B` ارجاع می‌دهد.
+- برای `U_DISABLED`، عضویت مستقل `M_DISABLED_A` اضافه شد.
+- برای `U_DELEGATE`، عضویت مستقل `M_DELEGATE_A` اضافه شد.
+
+پس از اصلاح، هفت Account و هشت Membership در Fixture وجود دارند و تمام ارجاع‌های Membership از سمت Account با مالک ثبت‌شده خود Membership تطابق دارند. این بررسی روی JSON انجام شده است؛ اجرای کلاس PHP و تست‌های آن هنوز انجام نشده است.
