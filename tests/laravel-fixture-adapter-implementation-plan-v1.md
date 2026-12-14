@@ -294,3 +294,29 @@ php artisan contract-fixtures:prepare --confirm-test-environment
 تست Feature برای ایجاد Manifest، رد شرایط ناامن بدون ایجاد Run و عدم فراخوانی عملیات DB اضافه شده است. تست‌ها هنوز اجرا نشده‌اند و این گزارش صرفاً وضعیت کد ثبت‌شده را بیان می‌کند.
 
 **محدودیت باقی‌مانده:** Run در وضعیت `preparing` باقی می‌ماند؛ فرمان هنوز Fixture واقعی ایجاد نمی‌کند و وضعیت `prepared` را اعلام نمی‌کند. این تصمیم عمدی است تا تا زمان اضافه‌شدن عملیات ساخت و اعتبارسنجی Fixture، Run به‌اشتباه آماده تلقی نشود.
+
+
+## 18. طراحی Fixture Validator و نگاشت به مدل‌های واقعی Laravel
+
+در 2026-12-14 ساختار Fixture مشترک با مدل‌ها و مرجع Schema فعلی Laravel تطبیق داده شد. سند مستقل طراحی:
+
+`tests/fixture-validation-and-laravel-mapping-v1.md`
+
+### یافته‌های مهم
+
+- `users.n_code` کلید خارجی به `persons.n_code` است؛ بنابراین ساخت User بدون Person معتبر ممکن نیست.
+- Person علاوه بر نام و `n_code` به lookupهای تحصیلی، استخدامی، رتبه و سمت وابسته است. `persons.u_id` نیز در Schema جاری وجود دارد.
+- عضویت‌ها در `user_units` ذخیره می‌شوند؛ نقش pivot فقط `responsible` یا `staff` است و برای هر کاربر حداکثر یک primary مجاز است.
+- `valid_from` و `valid_until` در `user_units` ستون متناظر ندارند.
+- `accounts[].state=disabled` را نمی‌توان بدون سیاست زمانی مصوب به Soft Delete تبدیل کرد.
+- Role/Permission با Spatie قابل نگاشت است، اما Grant دامنه‌ای و Delegation با این ساختار یکی نیستند و مدل/جدول متناظر تأییدشده‌ای در برش فعلی ندارند.
+- Fixture مشترک داده Person را ندارد؛ برای Laravel یک overlay مستقل و مصنوعی پیشنهاد شد تا قرارداد مشترک به Laravel وابسته نشود.
+- Factoryهای فعلی User و Person دارای side effectهای ضمنی برای ساخت Unit، Person و lookupها هستند؛ Adapter نباید آن‌ها را مستقیم فراخوانی کند.
+
+### طراحی Validator
+
+اعتبارسنجی در سه سطح ساختاری، ارجاعی/معنایی و قابلیت نگاشت انجام می‌شود. خطاهای نامعتبر بودن Fixture از قابلیت‌های unsupported جدا گزارش می‌شوند. تمام validation باید پیش از اتصال DB انجام شود.
+
+### وضعیت
+
+این گام فقط طراحی و ثبت مستندات است. Validator، فایل overlay، Fixture Builder و cleanup دیتابیس هنوز پیاده‌سازی نشده‌اند. هیچ تستی اجرا نشده و هیچ DB mutation انجام نشده است.
