@@ -44,3 +44,11 @@ The Laravel-specific synthetic Person/lookup overlay is maintained in the Larave
 - [Overlay format and safety rules](https://github.com/asgarimehdi/h-dashboard/blob/work/contract-fixture-validator-command/tests/fixtures/adapters/README.md)
 
 The Laravel Prepare command requires both files explicitly and validates them before creating a Run. It refuses to create a Run while any fixture capability remains unsupported by the current Laravel adapter.
+
+
+The Laravel adapter now also requires an explicit capability profile. The initial Identity/Organization profile is maintained beside the Laravel overlay in the application repository:
+
+- [Identity/Organization capability profile](https://github.com/asgarimehdi/h-dashboard/blob/work/contract-fixture-core-builder/tests/fixtures/adapters/laravel-identity-organization-v1.json)
+- [Capability projection implementation](https://github.com/asgarimehdi/h-dashboard/blob/work/contract-fixture-core-builder/app/Support/ContractFixtures/FixtureCapabilityProfile.php)
+
+The profile classifies every Account, Unit, and Membership alias as included or excluded and requires reasons for exclusions and deferred capabilities. It is not a substitute for the shared contract fixture and does not change its semantics.
