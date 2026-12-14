@@ -22,7 +22,8 @@
         "alias": "U_A",
         "state": "active",
         "memberships": [
-          "M_A"
+          "M_A",
+          "M_EXPIRED"
         ],
         "roles": [
           "ROLE_RECORD_READER"
