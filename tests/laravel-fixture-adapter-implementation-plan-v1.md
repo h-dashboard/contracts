@@ -268,3 +268,29 @@ php artisan contract-fixtures:prepare --confirm-test-environment
 - این مرحله هیچ اتصال یا mutation دیتابیس انجام نداده است.
 
 **معیار گام بعد:** اتصال امن Run Registry به فرمان prepare در حالت صرفاً local/filesystem، ثبت وضعیت Run و سپس طراحی rollback/cleanup مبتنی بر فهرست IDهای manifest؛ تا پیش از تکمیل mapping و ownership، حذف رکوردهای DB اضافه نشود.
+
+
+## 17. اتصال Run Registry به فرمان Prepare
+
+در 2026-12-14 فرمان `contract-fixtures:prepare` به Run Registry متصل شد.
+
+شاخه Laravel: `work/contract-fixture-run-registry`
+
+تغییرات:
+- تنظیم مسیر خصوصی `verify.contract_fixture_path` در `config/verify.php` با پیش‌فرض `storage/framework/testing/contract-runs`.
+- پس از موفقیت Environment Guard، فرمان یک Run مستقل با Manifest محلی ایجاد می‌کند.
+- شناسه Run در خروجی فرمان چاپ می‌شود.
+- Manifest اولیه با وضعیت `preparing`، آرایه خالی منابع و Aliasها ایجاد می‌شود.
+- مسیر ذخیره‌سازی در تست‌ها به دایرکتوری موقت اختصاصی هر تست تغییر داده شده و پس از تست پاک می‌شود.
+
+نمونه اجرا:
+
+```bash
+php artisan contract-fixtures:prepare --confirm-test-environment
+```
+
+این فرمان اکنون فایل‌سیستم را تغییر می‌دهد، اما همچنان هیچ اتصال DB، insert، update، delete، migration یا truncate ندارد. اگر Guard رد شود، Run ایجاد نمی‌شود.
+
+تست Feature برای ایجاد Manifest، رد شرایط ناامن بدون ایجاد Run و عدم فراخوانی عملیات DB اضافه شده است. تست‌ها هنوز اجرا نشده‌اند و این گزارش صرفاً وضعیت کد ثبت‌شده را بیان می‌کند.
+
+**محدودیت باقی‌مانده:** Run در وضعیت `preparing` باقی می‌ماند؛ فرمان هنوز Fixture واقعی ایجاد نمی‌کند و وضعیت `prepared` را اعلام نمی‌کند. این تصمیم عمدی است تا تا زمان اضافه‌شدن عملیات ساخت و اعتبارسنجی Fixture، Run به‌اشتباه آماده تلقی نشود.
