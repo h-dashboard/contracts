@@ -42,8 +42,8 @@
         "alias": "U_MULTI",
         "state": "active",
         "memberships": [
-          "M_A",
-          "M_B"
+          "M_MULTI_A",
+          "M_MULTI_B"
         ],
         "roles": [
           "ROLE_RECORD_READER"
@@ -61,7 +61,7 @@
         "alias": "U_DISABLED",
         "state": "disabled",
         "memberships": [
-          "M_A"
+          "M_DISABLED_A"
         ],
         "roles": [
           "ROLE_RECORD_READER"
@@ -71,7 +71,7 @@
         "alias": "U_DELEGATE",
         "state": "active",
         "memberships": [
-          "M_A"
+          "M_DELEGATE_A"
         ],
         "roles": []
       }
@@ -146,6 +146,22 @@
         "primary": false,
         "valid_from": "2025-01-01T00:00:00Z",
         "valid_until": "2026-01-01T00:00:00Z"
+      },
+      {
+        "alias": "M_DISABLED_A",
+        "account": "U_DISABLED",
+        "unit": "UNIT_A",
+        "primary": true,
+        "valid_from": "2026-01-01T00:00:00Z",
+        "valid_until": null
+      },
+      {
+        "alias": "M_DELEGATE_A",
+        "account": "U_DELEGATE",
+        "unit": "UNIT_A",
+        "primary": true,
+        "valid_from": "2026-01-01T00:00:00Z",
+        "valid_until": null
       }
     ],
     "roles": [
