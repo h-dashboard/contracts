@@ -27,6 +27,7 @@
 - [ممیزی ساختار سازمانی، عضویت و محدوده دسترسی — v3.8](docs/analysis/current-api-organization-membership-scope-audit-v3.8.md)
 - [ممیزی IAM، نقش‌ها، مجوزها و Abilityهای API فعلی — v3.9](docs/analysis/current-api-iam-roles-permissions-audit-v3.9.md)
 - [ممیزی پیاده‌سازی Ticket و Task در API فعلی — v4.0](docs/analysis/current-api-ticket-task-implementation-audit-v4.0.md)
+- [ممیزی فایل‌ها، اعلان‌ها، گزارش‌ها، Audit و Zabbix — v4.1](docs/analysis/current-api-files-notifications-reporting-audit-zabbix-audit-v4.1.md)
 
 ## اصول نگهداری
 
