@@ -31,6 +31,7 @@
 - [ماتریس نهایی تصمیم و نقشه اجرای Backend مستقل — v4.2](docs/roadmap/final-api-audit-decision-matrix-and-backend-execution-v4.2.md)
 - [مجموعه آزمون انطباق مستقل از زبان — v1.0](docs/testing/language-independent-contract-test-suite-v1.0.md)
 - [دارایی‌های ماشینی آزمون انطباق](tests/README.md)
+- [Runner اولیه HTTP برای آزمون انطباق](tests/runner/README.md)
 
 ## اصول نگهداری
 
