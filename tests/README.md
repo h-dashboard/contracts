@@ -7,7 +7,8 @@
 - [Fixture مشترک هسته MVP](fixtures/core-mvp-v1.json): حساب‌ها، واحدها، عضویت‌ها، نقش‌ها، Grantها، رکوردها و Workflow نمونه.
 - [سناریوهای ماشینی هسته MVP](scenarios/core-mvp-v1.json): سناریوهای Identity، Organization، IAM، Record، Workflow، Audit و شش آزمون E2E.
 - [نمونه نگاشت Endpointها](endpoint-bindings.example.json): الگوی اتصال عملیات نمادین به مسیرهای HTTP هر پیاده‌سازی.\n- [قرارداد Fixture Adapter](fixture-adapter-contract-v1.md): قرارداد ایجاد، ایزوله‌سازی، resolve کردن Alias و پاک‌سازی داده‌های آزمون.
-- [نقشه پیاده‌سازی Adapter برای Laravel](laravel-fixture-adapter-implementation-plan-v1.md): طرح امن مبتنی بر محیط testing و فرمان محلی، مطابق ساختار فعلی شاخه beta.\n- [Runner HTTP](runner/README.md): راهنمای اجرای Runner اولیه.
+- [نقشه پیاده‌سازی Adapter برای Laravel](laravel-fixture-adapter-implementation-plan-v1.md): طرح امن مبتنی بر محیط testing و فرمان محلی، مطابق ساختار فعلی شاخه beta.
+- [قرارداد اعتبارسنجی Fixture و نگاشت Laravel](fixture-validation-and-laravel-mapping-v1.md): قواعد ساختاری/ارجاعی، قابلیت‌های Adapter و محدودیت‌های مدل‌های واقعی Laravel.\n- [Runner HTTP](runner/README.md): راهنمای اجرای Runner اولیه.
 
 ## قرارداد اجرا
 
