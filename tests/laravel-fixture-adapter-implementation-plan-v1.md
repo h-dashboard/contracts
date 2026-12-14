@@ -196,3 +196,34 @@ Clock fixture فقط وقتی پذیرفته شود که تمام بخش‌ها�
 Commitهای شاخه:
 - `7fb0d75307989c7dcc5a297849fc696c0912fb4b`
 - `ce164e0183905c25def7dfdb0c329960020acfc9`
+
+
+## 15. اتصال Environment Guard به فرمان Artisan محلی
+
+در 2026-12-14 گام بعدی در شاخه کاری مستقل ریپوی Laravel انجام شد:
+
+شاخه: `asgarimehdi/h-dashboard:work/contract-fixture-prepare-command`
+
+فایل‌های اضافه/تغییریافته:
+- `app/Console/Commands/PrepareContractFixtures.php`
+- `tests/Feature/ContractFixturePrepareCommandTest.php`
+- تغییر `bootstrap/app.php` برای ثبت مسیر فرمان‌های برنامه با `withCommands()`.
+
+فرمان جدید:
+
+```bash
+php artisan contract-fixtures:prepare --confirm-test-environment
+```
+
+رفتار فعلی فرمان:
+1. دیتابیس مؤثر را فقط از `TestDatabaseResolver::forCurrentProcess()` resolve می‌کند؛ مقادیر خام `.env` یا config دیتابیس جایگزین آن نمی‌شوند.
+2. نام دیتابیس مورد انتظار را از `config('verify.test_database')` می‌گیرد.
+3. `EnvironmentGuard` را با environment برنامه، دیتابیس resolve‌شده و گزینه تأیید صریح اجرا می‌کند.
+4. در صورت شکست هر شرط با exit code غیرصفر متوقف می‌شود.
+5. در صورت موفقیت فقط پیام تأیید و مشخصات غیرحساس مقصد را چاپ می‌کند.
+
+**محدودیت عمدی این مرحله:** فرمان صرفاً read-only است. هیچ اتصال DB باز نمی‌کند، هیچ Fixture نمی‌سازد، هیچ migration یا truncate/delete/insert اجرا نمی‌کند و manifest یا run ایجاد نمی‌کند. این محدودیت تا زمان تکمیل طراحی run registry و cleanup حفظ می‌شود.
+
+تست‌های Feature برای تأیید صریح، APP_ENV نامعتبر، driver غیر PostgreSQL، نام دیتابیس خارج allowlist و عدم فراخوانی عملیات DB اضافه شده‌اند. این تست‌ها نوشته شده‌اند اما هنوز اجرا نشده‌اند؛ بنابراین صحت Runtime و نتیجه تست‌ها تأییدشده محسوب نمی‌شود.
+
+تغییرات در branch مستقل ثبت شده‌اند؛ Pull Request ساخته نشده است. برای اجرای واقعی تست‌ها ابتدا باید محیط توسعه و دیتابیس اختصاصی آزمون در دسترس باشد و سپس خروجی واقعی ثبت شود.
