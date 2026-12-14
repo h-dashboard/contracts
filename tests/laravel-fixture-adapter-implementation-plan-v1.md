@@ -405,3 +405,62 @@ php artisan contract-fixtures:prepare --confirm-test-environment
 - برای `U_DELEGATE`، عضویت مستقل `M_DELEGATE_A` اضافه شد.
 
 همچنین `M_EXPIRED` به فهرست عضویت‌های `U_A` افزوده شد؛ فهرست Membership در دو جهت کنترل می‌شود و هر Membership باید هم مالک درست داشته باشد و هم در فهرست Account مالک خود آمده باشد. پس از اصلاح، هفت Account و هشت Membership در Fixture وجود دارند و هیچ ارجاع ناقص یا متناقضی باقی نمانده است. این بررسی روی JSON انجام شده است؛ اجرای کلاس PHP و تست‌های آن هنوز انجام نشده است.
+
+
+## 21. پروفایل قابلیت و Projection برش Identity/Organization
+
+در 2026-12-14 یک پروفایل صریح برای نخستین برش Laravel در شاخه کاری زیر اضافه شد:
+
+`asgarimehdi/h-dashboard:work/contract-fixture-core-builder`
+
+### هدف برش
+
+فقط ساختارهای زیر در دامنه این برش قرار دارند:
+- Account/User فعال
+- Person مصنوعی متناظر با هر Account انتخاب‌شده
+- Unit و سلسله‌مراتب آن
+- Membership در `user_units` بدون معنای زمانی
+
+این مرحله هنوز Builder دیتابیسی نیست و هیچ رکوردی ایجاد نمی‌کند.
+
+### پروفایل
+
+فایل:
+
+`tests/fixtures/adapters/laravel-identity-organization-v1.json`
+
+- Accountهای واردشده: `U_A`, `U_B`, `U_MULTI`, `U_NO_SCOPE`, `U_DELEGATE`
+- Accountهای کنارگذاشته‌شده:
+  - `U_ADMIN`: وابسته به معنای IAM/Grant که در این برش پیاده نشده است.
+  - `U_DISABLED`: نگاشت disabled به SoftDeletes یا وضعیت دیگر هنوز تصویب نشده است.
+- چهار Unit در برش باقی می‌مانند.
+- Membershipهای واردشده: `M_A`, `M_B`, `M_MULTI_A`, `M_MULTI_B`, `M_DELEGATE_A`
+- `M_ADMIN_ROOT`, `M_DISABLED_A`, `M_EXPIRED` با دلیل صریح کنار گذاشته می‌شوند.
+- Roles، Direct Permissions، Grants، Records، Workflow، Delegations و validity زمانی Membership در این برش پشتیبانی نمی‌شوند و در پروفایل با دلیل ثبت شده‌اند.
+
+### پیاده‌سازی
+
+- `FixtureCapabilityProfile` هر Account، Unit و Membership را ملزم می‌کند دقیقاً در یکی از فهرست include یا exclude باشد.
+- alias ناشناخته، alias طبقه‌بندی‌نشده، overlap، دلیل خالی و collection غیرخالیِ بدون exclusion صریح رد می‌شود.
+- Projection فقط داده‌های مشخص‌شده را در حافظه نگه می‌دارد؛ فایل Fixture مشترک تغییر نمی‌کند.
+- Overlay مربوط به Person نیز به Accountهای انتخاب‌شده محدود می‌شود.
+- فرمان Prepare پس از projection، Fixture و Overlay را دوباره اعتبارسنجی می‌کند.
+- Run فقط پس از موفقیت همه کنترل‌ها ایجاد می‌شود.
+
+### محدودیت ایمنی
+
+- هیچ DB connection یا query انجام نمی‌شود.
+- هیچ Factory، Model save، migration، insert/update/delete یا cleanup وجود ندارد.
+- Run ایجادشده هنوز Manifest خالی با وضعیت `preparing` است.
+- تست‌های Unit و Feature نوشته شده‌اند اما اجرا نشده‌اند.
+
+### کنترل سازگاری ورودی‌ها
+
+با بررسی JSONهای ثبت‌شده، پوشش aliasها کامل بود:
+- ۵ Account واردشده و ۲ Account کنارگذاشته‌شده
+- ۴ Unit واردشده
+- ۵ Membership واردشده و ۳ Membership کنارگذاشته‌شده
+- برای هر ۵ Account انتخاب‌شده، یک Person profile موجود است.
+- Membership انتخاب‌شده به Account و Unit انتخاب‌شده ارجاع می‌دهد.
+
+این کنترل روی JSON انجام شده و جایگزین اجرای تست PHP یا بررسی runtime نیست.
