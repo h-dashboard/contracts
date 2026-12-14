@@ -347,7 +347,7 @@ php artisan contract-fixtures:prepare --confirm-test-environment
 
 ### محدودیت‌ها
 
-- Validator هنوز به فرمان Artisan متصل نشده و Fixture از مسیر واقعی فایل خوانده نمی‌شود؛ API فعلی آن آرایه PHP می‌پذیرد.
+- Validator هنوز به فرمان Artisan متصل نشده و فایل را مستقیماً از مسیر نمی‌خواند؛ ورودی آن آرایه PHP یا متن JSON از طریق `validateJson()` است.
 - فایل overlay مخصوص Person و lookupهای Laravel هنوز ساخته نشده است.
 - capability profile برای انتخاب اینکه unsupportedها در یک اجرای خاص مانع شوند هنوز پیاده‌سازی نشده است.
 - هیچ اتصال یا mutation دیتابیس انجام نمی‌شود.
