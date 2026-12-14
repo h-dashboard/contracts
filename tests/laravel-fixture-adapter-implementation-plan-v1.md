@@ -353,3 +353,45 @@ php artisan contract-fixtures:prepare --confirm-test-environment
 - هیچ اتصال یا mutation دیتابیس انجام نمی‌شود.
 - تست‌های Unit نوشته شده‌اند اما در این محیط اجرا نشده‌اند؛ بنابراین صحت Runtime هنوز تأیید نشده است.
 - این پیاده‌سازی یک برش اولیه است و پیش از اتصال به Builder باید با Fixture کامل مشترک و edge caseهای آن تکمیل شود.
+
+
+## 20. اتصال Validator و Overlay به فرمان Prepare
+
+در 2026-12-14 مرحله اعتبارسنجی پیش از ساخت Run در شاخه کاری زیر پیاده‌سازی شد:
+
+`asgarimehdi/h-dashboard:work/contract-fixture-validator-command`
+
+### تغییرات
+
+- فرمان `contract-fixtures:prepare` اکنون دو ورودی صریح می‌خواهد:
+  - `--fixture=/path/to/core-mvp-v1.json`
+  - `--laravel-overlay=/path/to/laravel-current-core-v1.json`
+- Fixture مشترک ابتدا با `FixtureValidator` و سپس Overlay با `LaravelOverlayValidator` اعتبارسنجی می‌شود.
+- خطاهای ساختاری، ارجاعی و Overlay با مسیر JSON و کد خطا چاپ می‌شوند.
+- اگر Fixture قابلیت unsupported داشته باشد، فرمان متوقف می‌شود؛ هیچ Run ساخته نمی‌شود و هیچ بخش پشتیبانی‌نشده نادیده گرفته نمی‌شود.
+- Run فقط پس از موفقیت Guard، Fixture Validator و Overlay Validator ساخته می‌شود.
+- هیچ اتصال دیتابیس، lookup query، Factory، migration یا mutation انجام نمی‌شود.
+
+### Laravel Overlay
+
+فایل نمونه در مخزن Laravel:
+
+`tests/fixtures/adapters/laravel-current-core-v1.json`
+
+این فایل برای هر Account دقیقاً یک Person profile مصنوعی با `n_code` ده‌رقمی، نام، چهار lookup alias و `person_unit` تعریف می‌کند. چهار lookup لازم عبارت‌اند از `tahsils`, `estekhdams`, `radifs`, `semats`.
+
+ستون `persons.u_id` در migration پایه NOT NULL است؛ بنابراین حتی Account بدون Membership نیز به یک Person Unit صریح در Overlay نیاز دارد. این فیلد به‌خودی‌خود Membership یا Scope دسترسی ایجاد نمی‌کند.
+
+کدهای ملی نمونه محدوده رزروشده Production محسوب نمی‌شوند. Builder آینده باید collision را در DB تست بررسی و در صورت وجود، بدون reuse یا overwrite متوقف شود.
+
+### اصلاحات Validator
+
+- خطاهای parse تاریخ با `Throwable` مدیریت می‌شوند تا ورودی نامعتبر باعث exception کنترل‌نشده نشود.
+- سازگاری دوطرفه Account و Membership بررسی می‌شود؛ Account نمی‌تواند Membership متعلق به حساب دیگر را معرفی کند.
+
+### محدودیت و وضعیت
+
+- Fixture کامل `core-mvp-v1.json` در حال حاضر شامل Grant، Delegation، Record، Workflow و validity زمانی Membership است که Adapter Laravel این مرحله هنوز آن‌ها را پشتیبانی نمی‌کند؛ بنابراین فرمان عمداً Run ایجاد نمی‌کند.
+- Overlay و Validator هنوز هیچ رکوردی ایجاد نمی‌کنند.
+- Builder و cleanup دیتابیس هنوز پیاده‌سازی نشده‌اند.
+- تست‌های Unit و Feature نوشته شده‌اند اما اجرا نشده‌اند.
