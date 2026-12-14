@@ -147,3 +147,28 @@ Clock fixture فقط وقتی پذیرفته شود که تمام بخش‌ها�
 3. آماده‌سازی و پاک‌سازی یک run واقعی روی دیتابیس اختصاصی آزمون تأیید شود.
 4. Runner بتواند lifecycle را بدون اتصال مستقیم به DB فراخوانی کند.
 5. گزارش اجرای آزمایشی، بدون افشای داده حساس، در CI تولید شود.
+
+
+## 13. بازبینی اجرایی شاخه beta در 2026-12-14
+
+در بازبینی مجدد کد واقعی شاخه `beta` چند قابلیت زیرساختی مهم پیدا شد که باید در پیاده‌سازی استفاده شوند، نه اینکه دوباره ساخته شوند:
+
+- `App\\Support\\Testing\\TestDatabaseResolver` دیتابیس مؤثر PHPUnit را با رعایت تقدم متغیرهای shell، ورودی‌های `phpunit.xml` و `DB_URL` محاسبه می‌کند. خواندن ساده `config('database...')` یا `.env.testing` به‌تنهایی کافی نیست.
+- `App\\Console\\Commands\\VerifyPreflight` و `config/verify.php` از قبل دیتابیس اختصاصی `h_dashboard_test`، PostgreSQL و در دسترس بودن PostGIS را کنترل می‌کنند. Adapter باید این منطق را reuse کند و guard مستقلی با منطق متناقض نسازد.
+- تست‌های `TestDatabaseResolver` و `VerifyPreflight` الگوهای موجود برای آزمون precedence و خطاهای محیط هستند.
+- `phpunit.xml` مقدار `APP_ENV=testing` را تنظیم می‌کند، اما این مقدار به‌تنهایی اثبات نمی‌کند که دیتابیس مؤثر همان دیتابیس تست است؛ هر دو شرط باید مستقل بررسی شوند.
+- `User` دارای SoftDeletes و رابطه `belongsTo(Person::class, 'n_code', 'n_code')` است. کلید خارجی `users.n_code` به `persons.n_code` اشاره می‌کند؛ بنابراین ساخت User بدون Person معتبر ممکن نیست.
+- `UserFactory::configure()` در `afterMaking` داده Person و lookupهای موردنیاز را ایجاد می‌کند. این side effect باید پیش از استفاده در Adapter بررسی و کنترل شود؛ نباید فرض کرد factory فقط یک User می‌سازد.
+- `User::setPrimaryUnit()` مسیر مورد تأیید برای تغییر عضویت اصلی است و قفل‌گذاری/قواعد unique index را رعایت می‌کند. Adapter نباید pivot مربوط به primary را با insert مستقیم دور بزند.
+- تست‌ها در PostgreSQL و با دیتابیس‌های جداگانه برای workerهای موازی اجرا می‌شوند. اجرای Adapter باید از resolver واقعی استفاده کند و نباید فرض کند نام دیتابیس worker همیشه همان نام پایه است.
+
+### تصمیم اجرایی اصلاح‌شده
+
+1. پیش از هر write، `app()->environment('testing')` و نتیجه `TestDatabaseResolver::forCurrentProcess()->resolve()` بررسی شوند.
+2. allowlist دیتابیس از تنظیم موجود `verify.test_database` خوانده شود؛ در اجرای parallel، پسوند worker فقط با قاعده صریح و آزموده‌شده پذیرفته شود. هیچ wildcard عمومی برای نام دیتابیس مجاز نیست.
+3. از اجرای مجدد probe شبکه‌ای Postgres در هر فرمان اجتناب شود؛ `VerifyPreflight` برای preflight مستقل موجود است. Adapter همچنان باید نام دیتابیس مؤثر را خودش قبل از write کنترل کند.
+4. قبل از پیاده‌سازی mapping کامل Fixture، migrationهای `persons`، `units`، `user_units` و lookupهای موردنیاز به‌همراه factoryها باید به‌صورت کامل بررسی شوند. فقط فایل‌های مدل/Factory برای تعیین تمام constraintهای DB کافی نیستند.
+5. نخستین برش اجرایی باید فقط روی entityهای تأییدشده Account/Person/Unit/Membership متمرکز باشد؛ aliasهای مربوط به Grant، Delegation، Record و Workflow تا زمان تأیید schema پشتیبانی نشوند.
+6. برای جلوگیری از حذف داده خارج از run، manifest باید شناسه دقیق رکوردهای ساخته‌شده را ثبت کند؛ cleanup نباید بر اساس timestamp، prefix یا شرط عمومی query انجام شود.
+
+**وضعیت این بازبینی:** کد و تست‌های زیرساخت موجود بررسی شده‌اند؛ هنوز هیچ فایل اجرایی Adapter در شاخه beta تغییر نکرده و هیچ تستی از Adapter اجرا نشده است. گام پیاده‌سازی باید با بررسی کامل migrationهای وابسته و سپس افزودن guard و تست‌های مستقل شروع شود.
