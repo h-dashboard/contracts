@@ -28,6 +28,7 @@
 - [ممیزی IAM، نقش‌ها، مجوزها و Abilityهای API فعلی — v3.9](docs/analysis/current-api-iam-roles-permissions-audit-v3.9.md)
 - [ممیزی پیاده‌سازی Ticket و Task در API فعلی — v4.0](docs/analysis/current-api-ticket-task-implementation-audit-v4.0.md)
 - [ممیزی فایل‌ها، اعلان‌ها، گزارش‌ها، Audit و Zabbix — v4.1](docs/analysis/current-api-files-notifications-reporting-audit-zabbix-audit-v4.1.md)
+- [ماتریس نهایی تصمیم و نقشه اجرای Backend مستقل — v4.2](docs/roadmap/final-api-audit-decision-matrix-and-backend-execution-v4.2.md)
 
 ## اصول نگهداری
 
