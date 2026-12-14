@@ -404,4 +404,4 @@ php artisan contract-fixtures:prepare --confirm-test-environment
 - برای `U_DISABLED`، عضویت مستقل `M_DISABLED_A` اضافه شد.
 - برای `U_DELEGATE`، عضویت مستقل `M_DELEGATE_A` اضافه شد.
 
-پس از اصلاح، هفت Account و هشت Membership در Fixture وجود دارند و تمام ارجاع‌های Membership از سمت Account با مالک ثبت‌شده خود Membership تطابق دارند. این بررسی روی JSON انجام شده است؛ اجرای کلاس PHP و تست‌های آن هنوز انجام نشده است.
+همچنین `M_EXPIRED` به فهرست عضویت‌های `U_A` افزوده شد؛ فهرست Membership در دو جهت کنترل می‌شود و هر Membership باید هم مالک درست داشته باشد و هم در فهرست Account مالک خود آمده باشد. پس از اصلاح، هفت Account و هشت Membership در Fixture وجود دارند و هیچ ارجاع ناقص یا متناقضی باقی نمانده است. این بررسی روی JSON انجام شده است؛ اجرای کلاس PHP و تست‌های آن هنوز انجام نشده است.
