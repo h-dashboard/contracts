@@ -34,3 +34,13 @@ Runner HTTP اولیه در مسیر runner/ اضافه شده و امکان ا�
 - اجرای درخواست با token و headerهای قراردادی؛
 - ارزیابی assertionهای معنایی؛
 - ثبت گزارش JSON استاندارد.
+
+
+## Laravel adapter input files
+
+The Laravel-specific synthetic Person/lookup overlay is maintained in the Laravel application repository, separately from the language-independent fixture:
+
+- [Laravel overlay JSON](https://github.com/asgarimehdi/h-dashboard/blob/work/contract-fixture-validator-command/tests/fixtures/adapters/laravel-current-core-v1.json)
+- [Overlay format and safety rules](https://github.com/asgarimehdi/h-dashboard/blob/work/contract-fixture-validator-command/tests/fixtures/adapters/README.md)
+
+The Laravel Prepare command requires both files explicitly and validates them before creating a Run. It refuses to create a Run while any fixture capability remains unsupported by the current Laravel adapter.
