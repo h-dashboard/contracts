@@ -6,7 +6,7 @@
 
 - [Fixture مشترک هسته MVP](fixtures/core-mvp-v1.json): حساب‌ها، واحدها، عضویت‌ها، نقش‌ها، Grantها، رکوردها و Workflow نمونه.
 - [سناریوهای ماشینی هسته MVP](scenarios/core-mvp-v1.json): سناریوهای Identity، Organization، IAM، Record، Workflow، Audit و شش آزمون E2E.
-- [نمونه نگاشت Endpointها](endpoint-bindings.example.json): الگوی اتصال عملیات نمادین به مسیرهای HTTP هر پیاده‌سازی.
+- [نمونه نگاشت Endpointها](endpoint-bindings.example.json): الگوی اتصال عملیات نمادین به مسیرهای HTTP هر پیاده‌سازی.\n- [قرارداد Fixture Adapter](fixture-adapter-contract-v1.md): قرارداد ایجاد، ایزوله‌سازی، resolve کردن Alias و پاک‌سازی داده‌های آزمون.\n- [Runner HTTP](runner/README.md): راهنمای اجرای Runner اولیه.
 
 ## قرارداد اجرا
 
@@ -21,7 +21,7 @@
 
 ## وضعیت فعلی
 
-این commit دارایی‌های داده و سناریو را آماده می‌کند، نه یک Runner اجرایی. هنوز endpoint binding کامل، Assertion Engine، Fixture Adapter و اجرای CI پیاده‌سازی نشده‌اند. تا تکمیل آن‌ها نباید این فایل‌ها را به‌عنوان آزمون‌های اجراشده یا موفق گزارش کرد.
+Runner HTTP اولیه در مسیر runner/ اضافه شده و امکان اعتبارسنجی فایل‌ها و اجرای درخواست‌های دارای binding را دارد. با این حال endpoint binding کامل نیست، Fixture Adapter هنوز در Backendها پیاده‌سازی نشده و اجرای زنجیره‌ای E2E و ارزیابی کامل assertionهای معنایی وجود ندارد. هیچ نتیجه اجرای موفقی برای Backendها ثبت نشده است.
 
 ## ترتیب بعدی
 
