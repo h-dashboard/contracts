@@ -30,6 +30,7 @@
 - [ممیزی فایل‌ها، اعلان‌ها، گزارش‌ها، Audit و Zabbix — v4.1](docs/analysis/current-api-files-notifications-reporting-audit-zabbix-audit-v4.1.md)
 - [ماتریس نهایی تصمیم و نقشه اجرای Backend مستقل — v4.2](docs/roadmap/final-api-audit-decision-matrix-and-backend-execution-v4.2.md)
 - [مجموعه آزمون انطباق مستقل از زبان — v1.0](docs/testing/language-independent-contract-test-suite-v1.0.md)
+- [دارایی‌های ماشینی آزمون انطباق](tests/README.md)
 
 ## اصول نگهداری
 
